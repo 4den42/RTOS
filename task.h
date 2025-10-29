@@ -1,25 +1,19 @@
 #ifndef TASK_H
 #define TASK_H
 
-#include <functional>
 #include <string>
-#include <atomic>
-
-enum TaskState { READY, RUNNING, WAITING, FINISHED };
+#include <mutex>
 
 class Task {
 public:
-    Task(std::string name, int priority, std::function<void()> func, int timeSlices);
-    void runSlice(); // Run a small slice of the task
-    std::string name;
-    int priority;
-    TaskState state;
-    int remainingSlices;
+    Task(const std::string &name, int slices);
+    void runSlice();
+    void run();
 
 private:
-    std::function<void()> func;
-    int totalSlices;
-    int currentSlice;
+    std::string name;
+    int slices;
+    static std::mutex cout_mutex; // thread-safe output
 };
 
-#endif
+#endif // TASK_H
